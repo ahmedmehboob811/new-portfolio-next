@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Futuristic MERN Stack Portfolio Design System */
+
+@layer base {
+  :root {
+    /* Futuristic Dark Theme */
+    --background: 220 27% 4%;
+    --foreground: 180 100% 90%;
+
+    --card: 220 27% 6%;
+    --card-foreground: 180 100% 90%;
+
+    --popover: 220 27% 6%;
+    --popover-foreground: 180 100% 90%;
+
+    /* Neon Cyan Primary */
+    --primary: 180 100% 50%;
+    --primary-foreground: 220 27% 4%;
+
+    /* Electric Purple Secondary */
+    --secondary: 280 100% 70%;
+    --secondary-foreground: 180 100% 90%;
+
+    /* Dark Muted */
+    --muted: 220 27% 8%;
+    --muted-foreground: 180 20% 60%;
+
+    /* Neon Green Accent */
+    --accent: 120 100% 50%;
+    --accent-foreground: 220 27% 4%;
+
+    --destructive: 0 100% 67%;
+    --destructive-foreground: 180 100% 90%;
+
+    --border: 220 27% 12%;
+    --input: 220 27% 8%;
+    --ring: 180 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom Futuristic Gradients */
+    --gradient-cyber: linear-gradient(135deg, hsl(180 100% 50%) 0%, hsl(280 100% 70%) 100%);
+    --gradient-dark: linear-gradient(135deg, hsl(220 27% 4%) 0%, hsl(220 27% 8%) 100%);
+    --gradient-glow: radial-gradient(circle at center, hsl(180 100% 50% / 0.3) 0%, transparent 70%);
+    --gradient-purple: linear-gradient(135deg, hsl(280 100% 70%) 0%, hsl(260 100% 60%) 100%);
+    
+    /* Glass Effect */
+    --glass-bg: hsl(220 27% 8% / 0.3);
+    --glass-border: hsl(180 100% 50% / 0.2);
+    
+    /* Shadows */
+    --shadow-neon: 0 0 20px hsl(180 100% 50% / 0.5);
+    --shadow-purple: 0 0 20px hsl(280 100% 70% / 0.3);
+    --shadow-glow: 0 10px 40px hsl(180 100% 50% / 0.2);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Space_Grotesk'];
+    font-feature-settings: 'liga' 1, 'calt' 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-['Orbitron'];
+  }
+}
+
+@layer components {
+  /* Glass Morphism Effect */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* Neon Glow Effects */
+  .glow-cyan {
+    box-shadow: var(--shadow-neon);
+  }
+
+  .glow-purple {
+    box-shadow: var(--shadow-purple);
+  }
+
+  /* Gradient Backgrounds */
+  .bg-gradient-cyber {
+    background: var(--gradient-cyber);
+  }
+
+  .bg-gradient-dark {
+    background: var(--gradient-dark);
+  }
+
+  .bg-gradient-purple {
+    background: var(--gradient-purple);
+  }
+
+  /* 3D Transform Effects */
+  .transform-3d {
+    transform-style: preserve-3d;
+  }
+
+  .rotate-3d {
+    transform: rotateX(15deg) rotateY(-15deg);
+  }
+
+  /* Floating Animation */
+  .floating {
+    animation: floating 3s ease-in-out infinite;
+  }
+
+  /* Pulse Glow Animation */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+
+  /* Text Glow Effect */
+  .text-glow {
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.8);
+  }
+
+  /* Particle Background */
+  .particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--gradient-glow);
+  }
+
+  /* Scroll Reveal Animation */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: var(--transition-smooth);
+  }
+
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  /* Custom Keyframes */
+  @keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes pulse-glow {
+    0% { box-shadow: 0 0 5px hsl(var(--primary) / 0.5); }
+    100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.8), 0 0 30px hsl(var(--primary) / 0.6); }
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes matrix-rain {
+    0% { transform: translateY(-100px); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(calc(100vh + 100px)); opacity: 0; }
+  }
+
+  /* Utility Classes */
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  .animate-matrix {
+    animation: matrix-rain 4s linear infinite;
+  }
+}
